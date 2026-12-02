@@ -1,5 +1,69 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.02456v1",
+    "original_title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
+    "published_date": "2026-12-01",
+    "ja_title": "到達しても見落とすAIエージェントの盲点を解明する新ベンチマーク",
+    "tags": [
+      "AIエージェント",
+      "マルチモーダル",
+      "Webスクレイピング"
+    ],
+    "problem": "従来のWeb探索AIエージェントは全体的な回答成否のみで評価されており、「正しいURLに辿り着けたか」と「ページ内から的確に証拠を拾えたか」の区別がつきませんでした。そのため、目的のページに到達しているにもかかわらず、画像や特定ビューの見落としでタスクに失敗する根本原因の特定と改善が困難でした。",
+    "mechanism": "本研究は、145の実サイト・802タスクで構成される新ベンチマーク「InSite-Bench」を提案しました。各タスクに開始URLと探索範囲を明確に設定し、サイト内での証拠獲得プロセスだけを切り離して検証可能にしています。LLMエージェントの操作軌跡を追跡することで、どの画面のどの要素や動画フレームを確認し損ねたかという失敗パターンを浮き彫りにします。",
+    "key_advantage": "「情報源の特定」と「情報源内の証拠取得」を分離評価し、エージェントが正しいページに到達後につまずく観察範囲の不足（Observation Coverage）を定量的に診断可能にした点。",
+    "saas_ideas": [
+      {
+        "idea_name": "InSite-Scraper（マルチモーダル証拠特化型スクレイピングAPI）",
+        "target_user": "Webリサーチの自動化を行いたい競合調査担当者や個人開発者",
+        "implementation": "URL到達後にタブ切り替え、カルーセル展開、動画内タイムスタンプなどを網羅的に探索・スクショ解析して必要な事実証拠だけを構造化抽出するAPI。",
+        "monetization": "月額従量課金制（リクエスト数＋ページ内深堀りインタラクション数に応じた課金プラン）。"
+      },
+      {
+        "idea_name": "AgentSight（Webエージェント向け探索品質・デバッグSaaS）",
+        "target_user": "自律型WebエージェントやRPAを開発・運用するAIエンジニア",
+        "implementation": "エージェントが収集したブラウザログを解析し、ターゲットページ内で「見落としたUI要素やモーダル」をハイライトして探索漏れをスコアリングする分析ツール。",
+        "monetization": "組織単位の月額サブスクリプション（テスト実行回数や監査対象エージェント数に応じたTier制）。"
+      }
+    ],
+    "search_keyword": "マルチモーダル AIエージェント Webブラウジング"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.02457v1",
+    "original_title": "MARS: Segment Anything via Correspondence Matching",
+    "published_date": "2026-12-01",
+    "ja_title": "SAM超えのMARS：特徴量マッチングによる極小はみ出し画像切り抜き",
+    "tags": [
+      "画像セグメンテーション",
+      "SAM",
+      "コンピュータビジョン"
+    ],
+    "problem": "従来のSAMなどのプロンプト型セグメンテーションは、点プロンプトで「対象の位置」は伝わるものの「どのような外見的特徴か」までは十分に伝達できませんでした。そのため、正しい座標を指定してもマスクが背景へはみ出したり、対象の内部に穴が空いてしまう問題がありました。",
+    "mechanism": "MARSはこの課題を「対応点マッチング問題」として再定義しました。ユーザーが指定した点プロンプトの座標だけでなく、その位置の画像特徴量をペアにした「視覚プロンプト」を生成します。ViT（Vision Transformer）がその特徴量を画像全体と照合・マッチングし、高精度なDPTヘッドを用いてピクセル単位で正確なマスクを復元します。",
+    "key_advantage": "SAMやHQ-SAMを大半の設定で凌駕し、プロンプトを追加するほど切り抜き精度が確実に向上します。さらに、ワンショットセグメンテーションや医療・工業などの専門ドメインに対しても極めて高い適応性・転移能力を発揮します。",
+    "saas_ideas": [
+      {
+        "idea_name": "ワンクリック型EC商品画像精密切り抜き・白抜きツール",
+        "target_user": "ShopifyやAmazonで物販を行う個人セラーや中小EC事業者",
+        "implementation": "Webブラウザ上で商品の1箇所をクリックするだけで、MARSの視覚特徴マッチングを用いて複雑な輪郭や半透明素材を高精度に背景から分離し、自動で白抜きや影付けを施すSaaS。",
+        "monetization": "月額サブスクリプション（月額1,500円で200枚まで処理）および超過分の従量課金API。"
+      },
+      {
+        "idea_name": "ワンショット欠陥検査アノテーションSaaS",
+        "target_user": "製造業の品質管理エンジニアや小規模工場のDX担当者",
+        "implementation": "1箇所の不良品画像に傷や汚れのプロンプトを打つだけで、MARSの転移性能とワンショット切り抜きを活用して類似ロットの欠陥部位を自動抽出・データセット化するツール。",
+        "monetization": "現場PCごとの年間ライセンス（月額換算3〜5万円）と専用クラウドバックアップのオプション課金。"
+      },
+      {
+        "idea_name": "動画クリエイター向け超速ロトスコーピング支援拡張機能",
+        "target_user": "YouTube動画編集者、インディーVFXクリエイター",
+        "implementation": "Premiere ProやDaVinci Resolveのプラグインとして動作し、初フレームで被写体をワンクリック指定するだけで特徴量追従により後続フレームの精密マスクを自動生成するツール。",
+        "monetization": "買い切りライセンス（約12,000円）または月額980円のProプラン。"
+      }
+    ],
+    "search_keyword": "Vision Transformer セグメンテーション"
+  },
+  {
     "url": "http://arxiv.org/abs/2611.36091v1",
     "original_title": "TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models",
     "published_date": "2026-11-26",
