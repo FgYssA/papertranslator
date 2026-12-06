@@ -1,5 +1,63 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.06316v1",
+    "original_title": "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers",
+    "published_date": "2026-12-03",
+    "ja_title": "軽量自動運転AI！選択的ループで小型化",
+    "tags": [
+      "自動運転",
+      "Transformer軽量化",
+      "エッジAI"
+    ],
+    "problem": "End-to-End型の自動運転モデルは高精度化に伴いTransformerの層数やパラメータ数が肥大化しています。その結果、計算リソースや電力に制約がある車載エッジデバイスでのリアルタイム推論が極めて困難でした。",
+    "mechanism": "同一のTransformerブロックを反復再利用する「ループ構造」を、反復的な洗練処理を行う認識と軌道生成モジュールにのみ選択適用しました。一方で多面的な評価が求められるスコアリングモジュールは独立構造を維持し、精度低下を防止しています。さらにDINOv2から特徴量を蒸留した上でLoRAを用いて走行データに適応させる二段階学習を導入しました。",
+    "key_advantage": "モデルサイズと推論コストを大幅に削減しつつ、大規模モデルと同等の走行性能を維持した点です。全層をループ化すると性能が劣化するという課題に対し、モジュールの役割に応じた「選択的ループ設計」により精度と軽量化の両立に成功しました。",
+    "saas_ideas": [
+      {
+        "idea_name": "小型配送ロボット向け低コスト自律走行API",
+        "target_user": "物流倉庫やラストワンマイル配送を行うロボティクススタートアップ",
+        "implementation": "LoopDriveの選択的ループアーキテクチャを小型Jetson等の安価なエッジボードに最適化し、カメラ映像から直接経路計画を出力する軽量SDK・クラウド管理基盤を提供します。",
+        "monetization": "エッジデバイス1台あたりの月額ライセンス課金、および追加ファインチューニング用APIの従量課金"
+      },
+      {
+        "idea_name": "ドライブレコーダー連動型リアルタイム危険予測サービス",
+        "target_user": "運行管理者およびフリート（運送・タクシー）事業者",
+        "implementation": "市販ドラレコ機器上で動作するよう蒸留モデルを組み込み、周囲の車両認識と危険な軌道予測をミリ秒単位で検知してドライバーへ警告通知を送信します。",
+        "monetization": "車両1台あたり月額980円〜のSaaSサブスクリプションおよび事故削減実績に応じた成功報酬プラン"
+      }
+    ],
+    "search_keyword": "エッジAI Transformer 軽量化"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.06318v1",
+    "original_title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+    "published_date": "2026-12-03",
+    "ja_title": "DiT生成を劇的高速化！メモリ99%削減のLiteCa",
+    "tags": [
+      "Diffusion Transformer",
+      "推論高速化",
+      "低メモリ化"
+    ],
+    "problem": "Diffusion Transformer（DiT）の推論を高速化するため、過去のステップ特徴量をキャッシュして予測・再利用する手法が普及しています。しかし、モジュール全体の特徴量と過去履歴を保持し続けると膨大なGPUキャッシュメモリが必要になるという深刻な課題がありました。このメモリ制約により、個人向けGPUや安価なクラウド環境での同時並行実行が制限されていました。",
+    "mechanism": "LiteCaは、モデル内のAdaLN（Adaptive Layer Normalization）変調パラメータが低ランク構造を持つ特性に着目し、特徴量を大幅に圧縮してキャッシュします。使用可能なメモリ容量に応じて圧縮ランクを柔軟に調整できるため、ハードウェア環境に合わせた最適化が可能です。さらに、キャッシュ予測による微小な誤差を補正するTest-Time Correctionを導入し、追加学習不要（プラグアンドプレイ）で高速化と品質向上を両立させています。",
+    "key_advantage": "従来のモジュール単位キャッシュ手法と比較して、特徴量キャッシュメモリを90〜99%削減。メモリを極限まで節約しながら推論速度と生成画質の両方を向上させ、SOTA（最先端）を達成しています。",
+    "saas_ideas": [
+      {
+        "idea_name": "格安GPUで動くマルチテナント型DiT画像生成API",
+        "target_user": "AI画像生成機能を自社アプリに組み込みたいが、サーバーコストを抑えたい中小開発者",
+        "implementation": "LiteCaをオープンソースのDiT（FluxやSD3等）に適用し、単一の安価なGPU（RTX 4060TiやT4など）で複数の推論プロセスを並行稼働させる軽量推論サーバーを構築・API化する。",
+        "monetization": "APIコール数に応じた従量課金制（大手クラウドAPIの半額程度で提供）"
+      },
+      {
+        "idea_name": "ローカル完結型Mac/PC向けリアルタイム画像生成スタジオ",
+        "target_user": "プライバシーを重視するデザイナーや、クラウドコストを嫌う個人クリエイター",
+        "implementation": "LiteCaのメモリ節約効果を活用し、メモリ16GB程度のMacBookやゲーミングPCのローカル環境で軽快に動作するデスクトップ向けDiT画像生成アプリを開発する。",
+        "monetization": "買い切りライセンス販売（App Store / Gumroad等）および追加スタイルパックの有料販売"
+      }
+    ],
+    "search_keyword": "ディープラーニング モデル軽量化 高速化"
+  },
+  {
     "url": "http://arxiv.org/abs/2612.06319v1",
     "original_title": "Learning to Learn Experiential Knowledge",
     "published_date": "2026-12-03",
