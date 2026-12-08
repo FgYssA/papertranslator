@@ -1,5 +1,69 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.10972v1",
+    "original_title": "CoSR: Memory-Efficient FP8 Training for Multitask Reinforcement Learning",
+    "published_date": "2026-12-07",
+    "ja_title": "FP8でGPUメモリを73%削減する強化学習訓練技術",
+    "tags": [
+      "強化学習",
+      "モデル量子化",
+      "FP8"
+    ],
+    "problem": "深層強化学習は状態変化や微小な勾配更新に敏感なため、低精度のFP8訓練を行うと更新値が丸め誤差で消失し性能が大幅に低下する課題がありました。また従来の確率的丸め手法では誤差が蓄積して最適化を妨げ、メモリ削減と安定運用の両立が困難でした。",
+    "mechanism": "提案手法CoSRは、演算子の特性を考慮した連携型の確率的丸め込みフレームワークです。順伝播や逆伝播におけるチャネル間の相関関係や、Adamオプティマイザの1次・2次モーメントが更新方向に及ぼす連動効果を計算に反映させます。各要素の不偏性を維持しつつ誤差同士の相関を巧みに相殺することで、専用の補正バッファを持たずに主要な重みとAdam状態をすべてFP8上に保持可能にしました。",
+    "key_advantage": "従来の高精度（FP32/FP16）と同等の学習性能を維持したまま、訓練状態メモリを73.69%、ピークGPUメモリを62.84%削減することに成功しました。同一GPU環境でモデル規模（Critic）を大幅に拡大可能です。",
+    "saas_ideas": [
+      {
+        "idea_name": "RL-SlimOps",
+        "target_user": "強化学習を活用するロボティクス開発企業や自動運転スタートアップ",
+        "implementation": "既存のPyTorch/JAX訓練コードにプラグインとして組み込めるFP8オプティマイザライブラリとクラウドGPUコスト監視ダッシュボードを提供する。",
+        "monetization": "削減できたGPUコンピュートコストの一定割合を成果報酬として徴収、または月額課金制。"
+      },
+      {
+        "idea_name": "EdgeRL Gym",
+        "target_user": "低スペックサーバーやエッジ環境で自律エージェントを動かしたいインディーゲーム開発者",
+        "implementation": "CoSRベースの軽量RL訓練パイプラインを統合し、限られたVRAMのGPU（RTX 4060等）でもマルチタスクNPCを強化学習できる開発キットを提供する。",
+        "monetization": "SDKライセンス販売および高度なマルチタスク学習プリセットのサブスクリプション課金。"
+      },
+      {
+        "idea_name": "AlgoTrader RL Optimizer",
+        "target_user": "個人クオンツおよびアルゴリズムトレード開発者",
+        "implementation": "相場環境の変化に適応し続けるオンライン強化学習モデルの訓練インフラを、安価なクラウドGPUで24時間安定稼働させる特化型APIを提供する。",
+        "monetization": "月額のAPI利用料、および取引シミュレーション環境の利用時間に応じた従量課金。"
+      }
+    ],
+    "search_keyword": "深層強化学習 量子化 最適化 PyTorch"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.10974v1",
+    "original_title": "Evaluation of a Cross-Domain SSL-Pretrained Point-Cloud Encoder on Aerial LiDAR",
+    "published_date": "2026-12-07",
+    "ja_title": "航空LiDARの少量ラベル解析：汎用点群基底モデルの衝撃",
+    "tags": [
+      "点群処理",
+      "自己教師あり学習",
+      "LiDAR"
+    ],
+    "problem": "3次元点群解析ではドメインごとに膨大なアノテーションを用意してゼロから深層学習モデルを訓練する必要がありました。特に航空LiDARデータは広範囲かつ高コストであり、手作業でのラベル付けが実務導入の大きなボトルネックとなっていました。",
+    "mechanism": "5つの異なる3次元ドメインで自己教師あり事前学習された汎用点群モデル「Utonia」を活用します。事前学習に航空LiDARデータ自体が含まれていないにもかかわらず、バックボーンの重みを固定したままLoRAや軽量デコーダのみを追加学習させます。これにより、一般的な3次元幾何特徴の知識を転用し、極小のラベル数でも未知のLiDARデータを高精度にセグメンテーション可能にしました。",
+    "key_advantage": "学習データ領域をわずか3.6％に削減した極小ラベル条件でも、FRACTAL指標でmIoU 0.807を達成し、従来の全データ完全教師ありモデル（0.772）を上回る圧倒的なデータ効率を実現しました。",
+    "saas_ideas": [
+      {
+        "idea_name": "ForestScan AI",
+        "target_user": "林業事業者、地方自治体の森林管理部門、カーボンクレジット調査会社",
+        "implementation": "ドローン等で取得した航空LiDAR点群をアップロードすると、事前学習済みモデルが樹木・地面・建物を即座に分離し、数クリックの追加ラベル調整で特定樹種の分布やバイオマス量を自動推定するWebサービス。",
+        "monetization": "解析面積（平方キロメートル単位）に応じた従量課金、または年間契約のサブスクリプション。"
+      },
+      {
+        "idea_name": "InfraRoute 3D",
+        "target_user": "送電線・鉄道インフラの点検保守を行う測量会社や電力事業者",
+        "implementation": "ヘリや大型ドローンで撮影した広域LiDAR点群から、少量の危険箇所ラベルを与えるだけで電線、鉄塔、植生を自動セグメンテーションし、樹木の接触リスク箇所を自動検出するクラウドSaaS。",
+        "monetization": "インフラ路線長（km）に基づくプロジェクト課金および異常検知レポート出力ごとの手数料。"
+      }
+    ],
+    "search_keyword": "3次元点群処理 深層学習 LiDAR"
+  },
+  {
     "url": "http://arxiv.org/abs/2612.06916v1",
     "original_title": "SMORE: Scene Modeling Regularization for Zero-Shot Video Restoration",
     "published_date": "2026-12-04",
