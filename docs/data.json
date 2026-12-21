@@ -1,5 +1,69 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.29445v1",
+    "original_title": "OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation",
+    "published_date": "2026-12-17",
+    "ja_title": "複数現象の混同を防ぐ！破綻しない動画生成AI「OctoPhys」",
+    "tags": [
+      "動画生成AI",
+      "物理シミュレーション",
+      "ディープラーニング"
+    ],
+    "problem": "最新の動画生成モデルは見た目が精細な一方で、複数の物理現象が同時に起こる場面で挙動を取り違える課題がありました。例えば「線香から立ち上る煙」と「スプーンから垂れる蜂蜜」を同時に描写すると、スプーンから煙が出てしまうような物理的破綻が頻発していました。",
+    "mechanism": "OctoPhysは、同時に生じる独立した物理イベントを切り分ける「直交化目標」を導入し、異なる事象同士の干渉を防ぎます。さらに、各事象が物理法則に沿った正しい動態を維持するように導く「アラインメント目標」を組み合わせました。これにより、画面内で複数の物理現象が並行して発生しても、対象と挙動の紐付けが崩れることなく正確に描画されます。",
+    "key_advantage": "同時多発する物理イベントの干渉を数学的な直交化によって解消し、VideoPhy2や新設ベンチマークのOctoPhysBenchにおいて従来モデルを大幅に上回る物理的妥当性を実証しました。",
+    "saas_ideas": [
+      {
+        "idea_name": "PhysFX Studio",
+        "target_user": "インディーゲーム開発者やCG映像クリエイター",
+        "implementation": "OctoPhysの直交化モデルをAPI化し、「水滴の跳ね」と「炎の揺らめき」など複数エフェクトが混ざらず正確に動く物理VFX動画をプロンプトから即座に生成するWebツール。",
+        "monetization": "生成秒数に応じた従量課金および商用ライセンス付き月額サブスクリプション"
+      },
+      {
+        "idea_name": "SizzleGen",
+        "target_user": "食品・化粧品・日用品のD2CブランドやECマーケター",
+        "implementation": "「シロップがパンケーキに染み込む」「炭酸がグラスで弾ける」といった繊細かつ複数混在するシズル感演出を、破綻なくリアルに生成して商品広告動画を作成する自動化SaaS。",
+        "monetization": "月額の基本利用料と高解像度レンダリングに応じたチケット課金"
+      }
+    ],
+    "search_keyword": "深層学習 物理シミュレーション 動画生成"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.29444v1",
+    "original_title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+    "published_date": "2026-12-17",
+    "ja_title": "エッジで世界モデルを3倍高速化するキャッシュ技術",
+    "tags": [
+      "エッジAI",
+      "世界モデル",
+      "モデル高速化"
+    ],
+    "problem": "動画生成AIや世界モデルは推論過程で大量の重い計算が必要であり、エッジ端末でのリアルタイム動作が困難でした。計算を省く既存のキャッシュ技術は誤差が累積しやすく、スキップ中は誤差を直接測れないため映像が急激に劣化する問題がありました。",
+    "mechanism": "DARCは追加学習なしで導入できる動的キャッシュ制御技術です。実計算を『未来の出力を予測するアンカー』と『直前予測の誤差評価』の2重に活用し、潜在空間の幾何学的変化から出力を補間します。誤差の蓄積を正確に追跡し、予測が信頼できなくなったタイミングでのみモデルを再実行することで、品質を保ちながら不要な計算を徹底的に排除します。",
+    "key_advantage": "エッジデバイスであるJetson AGX Thor上で画質を維持したまま2.4〜3.0倍の高速化と59〜70%の省電力を達成し、GPU環境全体では最大3.8倍の高速化を実現しました。",
+    "saas_ideas": [
+      {
+        "idea_name": "EdgePredict SDK",
+        "target_user": "自律走行ロボットやAMRを開発するハードウェアスタートアップ",
+        "implementation": "Jetsonなどのエッジボード向けにDARCを組み込んだリアルタイム世界モデル推論SDKを提供し、数秒先の環境変化を低遅延・省電力でシミュレーション可能にする。",
+        "monetization": "デバイス台数に応じた月額ライセンス課金または年間サポート契約"
+      },
+      {
+        "idea_name": "XR物理予測ストリーミングSaaS",
+        "target_user": "VR/ARグラス向けインタラクティブアプリ開発者",
+        "implementation": "端末側のGPU負荷を抑えつつ世界モデルによる物理インタラクション予測を行い、フレームレート向上と発熱抑制を両立するミドルウェアAPI。",
+        "monetization": "従量課金制（APIコール数・処理時間）および月額プラン"
+      },
+      {
+        "idea_name": "産業ドローン向けリアルタイム飛行シミュレータ",
+        "target_user": "インフラ点検や農業用ドローンの運用事業者",
+        "implementation": "オンボードで数秒先の気流や障害物の動きを世界モデルで予測し、回避ルートをリアルタイム生成する組み込みモジュール。",
+        "monetization": "ソフトウェア初期導入費＋保守アップデートのサブスクリプション"
+      }
+    ],
+    "search_keyword": "エッジAI 軽量化 高速化"
+  },
+  {
     "url": "http://arxiv.org/abs/2612.29447v1",
     "original_title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
     "published_date": "2026-12-17",
