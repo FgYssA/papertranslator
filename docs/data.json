@@ -1,5 +1,69 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.37755v1",
+    "original_title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+    "published_date": "2026-12-22",
+    "ja_title": "ViT超え！ループ畳み込みで超軽量・高精度な画像認識",
+    "tags": [
+      "画像認識",
+      "エッジAI",
+      "ConvNet"
+    ],
+    "problem": "従来の畳み込みニューラルネットワーク（ConvNet）は受容野が局所的であるため、画像全体の文脈を捉えるには層を深くしてパラメータ数を肥大化させる必要がありました。一方でVision Transformer（ViT）は大域的な依存関係を1層で扱えるものの、計算負荷やメモリ消費が大きく、パラメータ制約のある軽量モデルでは効率が落ちる課題がありました。",
+    "mechanism": "本研究では同じ畳み込みブロックを繰り返し再帰適用する「ルーピング手法」を採用した「Looped ConvNeXt」を提案しています。同一の局所フィルタを複数回パスさせることで、パラメータ数を一切増やさずに受容野をループごとに拡大させることに成功しました。ステージごとに重みを共有するブロック数と反復適用回数を柔軟に設計できるため、超小型なモデルサイズを維持したまま深い表現力を獲得できます。",
+    "key_advantage": "同一パラメータ数の比較において、1〜6回のすべてのループ数で最強のLooped ViTを凌駕しました。12Mパラメータ・約10 GFLOPsの条件下でImageNet Top-1精度81.53%（ViTは79.50%）を達成し、自己教師あり学習では38%少ないFLOPsでより高い精度を記録したほか、画像生成タスクでもDiffusion Transformerを上回る生成品質を示しました。",
+    "saas_ideas": [
+      {
+        "idea_name": "EdgeInspect AI",
+        "target_user": "小型工場や検査ラインを持つ中小製造業の現場管理者",
+        "implementation": "Raspberry Piや安価なエッジデバイス上でLooped ConvNeXtを動かし、製品の微小なキズや欠陥をリアルタイムに検出する組み込み型外観検査システム。パラメータ数が12M程度と極小なため、GPUサーバー不要で完全ローカル稼働を実現。",
+        "monetization": "エッジデバイス1台あたりの月額ライセンス課金（月額5,000円〜/台）および独自データ追加学習サポートのスポット費用。"
+      },
+      {
+        "idea_name": "NanoSort for Media",
+        "target_user": "大量の画像・動画を管理するカメラマンやメディア運営チーム",
+        "implementation": "Looped ConvNeXtの自己教師あり特徴抽出を活用した、ブラウザ完結型の超高速ローカル画像分類・類似検索デスクトップアプリ。クラウドへの画像アップロードなしでプライバシーを保ちつつ、低スペックPCでも高速にタグ付けを実行。",
+        "monetization": "月額制（月額1,500円）のサブスクリプションモデル、または買い切り型ライセンス（9,800円）。"
+      },
+      {
+        "idea_name": "UltraLight Generative API",
+        "target_user": "低コストで画像生成機能を自社サービスに組み込みたい個人アプリ開発者",
+        "implementation": "本モデルの生成アーキテクチャをベースにした、低レイテンシ・格安のクラス条件付きアイコン・アバター画像生成API。従来の重厚なDiffusion Transformerよりもインフラコストを半減させて運用。",
+        "monetization": "API呼び出し数に応じた従量課金制（1,000リクエストあたり100円）と月額固定枠プラン。"
+      }
+    ],
+    "search_keyword": "PyTorch 深層学習 画像認識 CNN Transformer"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.37754v1",
+    "original_title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
+    "published_date": "2026-12-22",
+    "ja_title": "一人称動画から全身動作と視点を同時生成する世界モデルEgoUniVerse",
+    "tags": [
+      "世界モデル",
+      "一人称視点映像",
+      "モーションキャプチャ"
+    ],
+    "problem": "一人称動画では撮影者の身体動作とカメラ挙動、視覚情報が密接に連動していますが、従来は動画生成・カメラ軌道推定・全身ポーズ推定が個別手法に分断されていました。その結果、カメラの画角外にある身体動作の推定が困難で、物理的な整合性を持った映像と身体動作の同時生成・復元ができませんでした。",
+    "mechanism": "頭部カメラの軌道と全身の姿勢データを、通常の動画と同じような「2Dマップ」形式に変換して表現する手法を採用しました。画角外の部位も保持する標準身体マップを設計し、事前学習済みの動画生成トランスフォーマーと連携させることで動画モデルの強力な事前知識を活用しています。さらに姿勢の多様体上でフロー・マッチングを実行し、映像・カメラ軌道・全身動作の3つの信号を矛盾なく緊密に同期させました。",
+    "key_advantage": "専用の推定モデルや動画生成モデルを単一モデルで凌駕し、最初の1フレームとテキスト指示だけで「動画」「カメラ軌道」「全身モーション」の3つを物理的矛盾なく同時生成、または動画からの高精度モーキャプ逆推定を両立できる点です。",
+    "saas_ideas": [
+      {
+        "idea_name": "EgoMocap Studio",
+        "target_user": "VTuber、個人ゲーム開発者、メタバース空間のコンテンツ制作者",
+        "implementation": "首掛けスマートフォンやスマートグラスで撮影した一人称視点映像をアップロードするだけで、外部センサーなしに画角外の足や胴体まで含めた全身の3Dモーションデータ（FBX/BVH）を自動抽出・エクスポートするWebツール。",
+        "monetization": "月額定額制（フリーミアムで月5回まで無料、月額2,980円で商用利用・無制限エクスポート）"
+      },
+      {
+        "idea_name": "POV-Trainer AI",
+        "target_user": "製造業・建設業・医療現場の技能研修・安全教育担当者",
+        "implementation": "熟練者のスマートグラス映像1本から動作軌道と身体運動を解析し、「もし手元を誤ったら」「危険エリアに進入したら」といった架空の失敗シナリオの一人称シミュレーション動画をテキストプロンプトから自動生成する研修用SaaS。",
+        "monetization": "エンタープライズ契約（初期導入費＋ユーザー数に応じた月額ライセンス課金）"
+      }
+    ],
+    "search_keyword": "世界モデル 深層学習 ビデオ生成"
+  },
+  {
     "url": "http://arxiv.org/abs/2612.35527v1",
     "original_title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
     "published_date": "2026-12-21",
