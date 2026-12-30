@@ -1,5 +1,69 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.45944v1",
+    "original_title": "Unifying and Explaining Modern Neural Networks via Neural Flows and Operator Splitting",
+    "published_date": "2026-12-29",
+    "ja_title": "Neural ODEの限界突破！ResNetを数理で解明",
+    "tags": [
+      "NeuralODE",
+      "ResNet",
+      "物理シミュレーション"
+    ],
+    "problem": "従来のNeural ODEの枠組みでは、活性化関数の後に加算を行う元祖ResNetなどの現代的アーキテクチャを微分方程式の離散化として整合的に説明できませんでした。また、ネットワークが深くなるにつれて勾配が消失または爆発し、流体などの複雑な物理現象の長期予測において精度が著しく低下する課題がありました。",
+    "mechanism": "本研究は、単一の連続的な「ニューラルフロー」を作用素分裂法（Operator Splitting）と呼ばれる数値計算手法で解くことで、ResNetや通常の全結合層を同一の枠組みで統一しました。陰解法ステップから導き出される「リゾルベント活性化関数」を導入し、時間刻み幅に応じたスケーリングを実現しています。これにより各層のヤコビ行列が単位行列に近づくため、層をいくら深くしても情報が劣化せず安定して伝播します。",
+    "key_advantage": "元祖Post-activation型ResNetの微分方程式による初の厳密な定式化に成功し、層数に依存しない勾配安定性を理論証明しました。ナビエ・ストークス方程式や磁気流体力学（MHD）の偏微分方程式ベンチマークにおいて、従来の標準モデルを凌駕する高精度な長期状態予測を達成しています。",
+    "saas_ideas": [
+      {
+        "idea_name": "PhysFlow Predictor",
+        "target_user": "気象予報関連のスタートアップや風力・太陽光発電事業者",
+        "implementation": "リゾルベント活性化を用いた高安定なNeural Flowモデルをバックエンドに構築し、気流や乱流の長期時系列予測をAPI経由でリアルタイム提供する。",
+        "monetization": "予測APIの月間コール数に応じた従量課金および高解像度解析向け月額サブスクリプション"
+      },
+      {
+        "idea_name": "StableDeep CAE",
+        "target_user": "製造業の製品設計者・CFD（数値流体力学）エンジニア",
+        "implementation": "従来の重いCAE解析ソルバーの代わりに、深度非依存で破綻しない超軽量サロゲートモデルをWebブラウザ上で動作可能にするシミュレーションSaaS。",
+        "monetization": "解析プロジェクト単位の従量課金、およびチーム向けエンタープライズライセンス"
+      },
+      {
+        "idea_name": "UltraDeep Trainer API",
+        "target_user": "大規模時系列データやロボット制御モデルを扱うAIリサーチャー・開発者",
+        "implementation": "深層モデルの勾配消失を防ぐリゾルベント層モジュールをPyTorch/JAX向けプラグインとして提供し、ハイパーパラメータ自動探索クラスタと連携する開発支援プラットフォーム。",
+        "monetization": "モジュールの商用ライセンス費用およびモデル学習クラウドインフラの手数料"
+      }
+    ],
+    "search_keyword": "Neural ODE 常微分方程式 機械学習"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.45945v1",
+    "original_title": "Re-injecting the Normalized Token Embedding Stabilizes Transformer Training at High Learning Rates",
+    "published_date": "2026-12-29",
+    "ja_title": "Transformer高学習率の爆発を防ぐ埋め込み再注入法X0R",
+    "tags": [
+      "深層学習",
+      "LLM事前学習",
+      "Transformer"
+    ],
+    "problem": "Transformerの学習において学習率を高く設定すると、学習時間の短縮やモデル精度の向上が見込める一方で、中間層でテンソルのノルムが急増し勾配スパイクや発散を引き起こしやすい課題がありました。この不安定さのために、安全策として低めの学習率を選ばざるを得ず、長時間の計算リソース消費と最適化不足がトレードオフとなっていました。",
+    "mechanism": "提案手法のX0Rは、各層のブロック入力に対して最初のトークン埋め込み表現を正規化して再注入するシンプルなアーキテクチャです。各層に学習可能なゲートパラメータを配置し、メインの残差ストリームのノルムに合わせてスケーリングした初期埋め込みを足し合わせます。これにより、深層に進むにつれて残差ストリームの大きさが爆発する現象を抑え込み、元の入力情報を各層に安定して供給し続けます。",
+    "key_advantage": "最適な学習率を1.7倍から4倍まで高めることが可能になり、従来手法では33回中10回発生した勾配スパイクを38回中わずか2回に抑え込みました。計算スループットの低下はわずか1〜5%にとどまり、不安定だった48層モデルでは損失を最大-0.29 nats改善させる圧倒的な安定性を実現しています。",
+    "saas_ideas": [
+      {
+        "idea_name": "FastPretrain Studio",
+        "target_user": "小規模予算で自社特化型SLMを事前学習したいAIスタートアップや研究者",
+        "implementation": "X0Rのアーキテクチャ改変を事前適用したオープンソースLLM学習テンプレートと、高学習率自動チューニング機能を提供するクラウド学習基盤。",
+        "monetization": "学習パイプラインの月額サブスクリプションおよび削減されたGPU時間に応じた従量課金"
+      },
+      {
+        "idea_name": "LLM TrainShield (学習安定化監視プラグイン)",
+        "target_user": "大規模モデルの事前学習や継続事前学習を行うMLOpsエンジニア",
+        "implementation": "PyTorchやHugging Faceのコードに数行足すだけでX0Rの埋め込み再注入と層ごとのノルム暴走検知を組み込めるSDK・ダッシュボード。",
+        "monetization": "プロジェクトごとの月額ライセンスおよびエンタープライズ向け導入・監視サポート料"
+      }
+    ],
+    "search_keyword": "大規模言語モデル 深層学習 Transformer 最適化"
+  },
+  {
     "url": "http://arxiv.org/abs/2612.42512v1",
     "original_title": "LLMs and Formal Grammar",
     "published_date": "2026-12-26",
