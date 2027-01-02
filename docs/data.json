@@ -1,5 +1,63 @@
 [
   {
+    "url": "http://arxiv.org/abs/2612.51197v1",
+    "original_title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+    "published_date": "2026-12-31",
+    "ja_title": "1枚の画像から無限に続く破綻ゼロの3D世界をリアルタイム生成",
+    "tags": [
+      "3D Gaussian Splatting",
+      "ワールドモデル",
+      "動画生成AI"
+    ],
+    "problem": "動画ワールドモデルは1枚の画像から長時間の探索映像を生成できますが、探索が長期化するにつれて空間的な一貫性が崩れる課題がありました。従来の記憶機構は明示的な3D形状を保持しないか、初期の予測エラーが蓄積されて後から修正できないため破綻が生じていました。",
+    "mechanism": "WorldRWは、書き換え可能な1つの統合3Dガウシアン空間を「外部メモリ」として利用する新しい動画生成モデルです。新規に生成した領域をフィードフォワード器が3D空間へ書き込み、過去の重複部分に生じた歪みやエラーを自動的に上書き修正します。映像生成側はその3D空間から正確な配置情報を読み取って描画するため、探索可能な3Dデータそのものを同時に出力しながら矛盾のない映像を生成し続けます。",
+    "key_advantage": "過去の累積誤差を自己修復できる明示的3Dメモリ構造により、従来手法を凌駕する一貫性と写実性を獲得しました。さらに蒸留モデルにより7fpsでの高速推論を実現し、オンライン3DGS再構築単体としても既存手法を超える性能を達成しています。",
+    "saas_ideas": [
+      {
+        "idea_name": "RoomExplore 3D",
+        "target_user": "不動産仲介会社・リノベーション設計者",
+        "implementation": "部屋の写真1枚から、奥の空間や別アングルまで整合性を保った3Dウォークスルー空間を自動生成し、ブラウザ上で自由に内見できるWebサービス。",
+        "monetization": "物件登録ごとの従量課金および不動産ポータル向けAPI連携月額プラン"
+      },
+      {
+        "idea_name": "InfiniteWorld Plugin",
+        "target_user": "インディーゲーム制作者・メタバースクリエイター",
+        "implementation": "UnityやUnreal Engine上で、プレイヤーの移動に合わせてリアルタイムに破綻のない背景3D Gaussianアセットを自動拡張生成するプラグイン。",
+        "monetization": "アセットストアでの買い切り販売およびクラウド生成クレジットの従量課金"
+      }
+    ],
+    "search_keyword": "3D Gaussian Splatting"
+  },
+  {
+    "url": "http://arxiv.org/abs/2612.51199v1",
+    "original_title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
+    "published_date": "2026-12-31",
+    "ja_title": "動画1本から物理シミュ可能な室内3Dを生成するFIRST",
+    "tags": [
+      "3D Gaussian Splatting",
+      "デジタルツイン",
+      "物理シミュレーション"
+    ],
+    "problem": "従来のデジタルツイン生成手法では、観測された形状やテクスチャが歪んだり、死角となった物体の裏側が欠落する問題がありました。また、復元されたオブジェクト同士の物理的な支え合いが考慮されていないため、物理シミュレーションを適用するとシーンが崩壊してしまう限界がありました。",
+    "mechanism": "FIRSTは単一のRGB動画から個別の物体メッシュと3Dガウススプラットを抽出し、物体間の物理的支え合い関係をグラフ化します。見えない裏側の形状は生成モデルで補完し、接触・支持制約を課すことで物理的に崩れない完全な3Dオブジェクトを構築します。さらに、メッシュに紐付けた3Dガウスを用いて観測領域と補完領域を滑らかに統合し、動かしても破綻しない高品質な外観を再現します。",
+    "key_advantage": "物体を持ち上げたり再配置して隠れていた裏側が露出しても、写実的かつ物理的に正しい挙動を維持できる点です。ScanNet++等のデータセットにおいて、物理シミュレーション適応後も崩壊せず、インスタンス検出率および描画品質の両面で従来手法を凌駕しました。",
+    "saas_ideas": [
+      {
+        "idea_name": "RoomFlip 3D",
+        "target_user": "インテリアデザイナー、リフォーム事業者",
+        "implementation": "スマホで撮影した部屋の動画をアップロードするだけで、家具を個別に動かせるインタラクティブな物理シミュレーション対応3D空間を自動生成するWebアプリ。",
+        "monetization": "月額サブスクリプション（月額5,000円〜）および生成シーン数に応じた従量課金制。"
+      },
+      {
+        "idea_name": "RoboTwin Sim",
+        "target_user": "家庭用サービスロボットや搬送ロボットの開発エンジニア",
+        "implementation": "実環境の動画からロボットの物理シミュレーション（Isaac Sim等）に即座にインポート可能なURDF/メッシュアセット群を自動生成するパイプラインAPI。",
+        "monetization": "APIコール数に応じた従量課金およびエンタープライズ向けプライベートクラウドライセンス。"
+      }
+    ],
+    "search_keyword": "3D Gaussian Splatting"
+  },
+  {
     "url": "http://arxiv.org/abs/2612.49156v1",
     "original_title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
     "published_date": "2026-12-30",
